@@ -194,7 +194,12 @@
     .timeline-meta { font-size: 0.8rem; color: #6b7280; margin-bottom: 8px; }
     .timeline-summary { font-size: 0.82rem; color: #6b7280; font-style: italic; margin-bottom: 8px; }
     .timeline-groups { border-left: 2px solid #e5e7eb; padding-left: 16px; }
-    .timeline-group { font-size: 0.82rem; font-weight: 600; color: #374151; margin: 14px 0 4px; }
+    .timeline-group { position: relative; font-size: 0.82rem; font-weight: 600; color: #374151; margin: 14px 0 4px; }
+    /* Dot centred on the 2px line: 16px padding + 1px half-line + 5px half-dot */
+    .timeline-group::before {
+      content: ''; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid #9ca3af; box-sizing: border-box;
+    }
     .timeline-group:first-child { margin-top: 0; }
     .timeline-bullets { padding-left: 16px; }
     .timeline-bullets strong { color: #111; font-weight: 600; }

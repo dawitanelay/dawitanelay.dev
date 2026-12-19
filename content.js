@@ -81,6 +81,7 @@ const SITE = {
       company:  "GeoSolutions",
       location: "Lucca, Italy",
       period:   "May 2021 – Dec. 2021",
+      summary:  "Open-source geospatial software company (GeoServer, GeoNode, MapStore)",
       bullets: [
         "Developed and maintained CI/CD pipelines with Jenkins, Docker and Git, writing Jenkinsfile pipelines with build, test and deploy stages to automate application delivery.",
         "Managed continuous delivery for customer projects, working with the development team to improve the delivery process and the robustness of deployments.",
@@ -96,6 +97,7 @@ const SITE = {
       company:  "EthSwitch S.C.",
       location: "Addis Ababa, Ethiopia",
       period:   "Mar. 2018 – Oct. 2019",
+      summary:  "Ethiopia's national payment switch, connecting the country's banks for ATM, POS and mobile transactions",
       bullets: [
         "Installed, configured and maintained Linux systems, working with the database and development teams to keep 24/7 uptime for the national payment switch.",
         "Monitored servers and services, handling incidents and on-call support for the 24/7 platform.",
@@ -110,6 +112,7 @@ const SITE = {
       company:  "United System Integrators (USi)",
       location: "Addis Ababa, Ethiopia",
       period:   "Mar. 2016 – Aug. 2016",
+      summary:  "IT system integrator delivering network and infrastructure solutions in Ethiopia",
       bullets: [
         "Installed and configured LAN/WAN and internet systems for organizational infrastructure.",
         "Configured Cisco routers and switches, and firewalls for client networks.",

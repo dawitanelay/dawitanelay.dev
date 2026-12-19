@@ -9,7 +9,7 @@
 const SITE = {
 
   profile: {
-    name:     "Dawit Mezemir Anelay",
+    name:     "Dawit Anelay",
     title:    "Senior DevOps Engineer · Cloud & Platform Engineer",
     subtitle: "MSc Computer Science (AI)",
     photo:    "https://github.com/dawitanelay.png",

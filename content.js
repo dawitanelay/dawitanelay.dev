@@ -11,7 +11,7 @@ const SITE = {
 
   profile: {
     name:     "Dawit Mezemir Anelay",
-    title:    "Senior DevOps Engineer · Cloud Engineer",
+    title:    "Senior DevOps Engineer · Cloud & Platform Engineer",
     subtitle: "MSc Computer Science (AI)",
     photo:    "https://github.com/dawitanelay.png",
   },
@@ -25,57 +25,81 @@ const SITE = {
   },
 
   about: [
-    "Senior DevOps and Cloud Engineer with over 5 years of production experience on Azure, specializing in Kubernetes platform operations (AKS), infrastructure as code with Terraform, CI/CD automation, cloud security (NSG, CMK, DDoS protection, Key Vault), ELK-based observability, and cost optimization at scale.",
+    "Senior DevOps and Cloud Engineer with 5+ years of experience, specializing in Azure Kubernetes (AKS) platform engineering for regulated, production lottery platforms. Leading the move to GitOps with ArgoCD, including RBAC design and OIDC SSO (Keycloak, Entra ID). Built an end-to-end container supply-chain security chain (Mend scanning, Cosign signing, Kyverno admission enforcement). Strong in Terraform, multi-repo CI/CD with GitHub Actions and Jenkins, cloud security (NSG, CMK, Private Endpoints, Key Vault), ELK/Prometheus observability, and cost optimization.",
     "MSc in Computer Science (Artificial Intelligence) from the University of Pisa, with coursework in Machine Learning, Data Mining, Parallel and Distributed Systems, Intelligent Systems for Pattern Recognition, and Advanced Software Engineering. Thesis focused on short-term forecasting and anomaly detection for virtualized network functions, developed in collaboration with Vodafone.",
   ],
 
+  // A job can use flat `bullets`, or `groups` of { heading, bullets }.
+  // Wrap a lead phrase in **double asterisks** to render it bold.
   experience: [
     {
-      role:     "DevOps Engineer",
+      role:     "Senior DevOps & Cloud Engineer",
       company:  "IGT",
       location: "Remote",
       period:   "Oct. 2022 – Present",
-      bullets: [
-        "Designed and deployed Azure-based infrastructure (AKS, PostgreSQL, Front Door, Key Vault) using Terraform, including full environment setup for production support.",
-        "Implemented secure architecture practices: NSGs across AKS/DB/Jenkins, private Key Vaults, DDoS protection, and SSL exposure via Front Door.",
-        "Introduced Customer Managed Keys (CMK) for AKS disks, PostgreSQL, and Storage Accounts to meet encryption and compliance requirements.",
-        "Improved Kubernetes reliability by adding liveness/readiness probes, fixing Zookeeper health checks, and enforcing pod distribution with anti-affinity and descheduler.",
-        "Tuned AKS autoscaler and cluster behavior, including alerting for scaling limits and performance optimization.",
-        "Reduced operational incidents through proactive monitoring, alert tuning, and Kubernetes reliability improvements across production AKS workloads.",
-        "Built centralized logging & monitoring (AKS → ELK), dashboards for certificate tracking, and enhanced observability with Prometheus/Grafana.",
-        "Managed secrets lifecycle (rotation, Key Vault integration, sync tuning), including automation for certificate rotation and OAuth/Grafana credentials.",
-        "Automated CI/CD workflows: Jenkins pipelines for infrastructure and deployments, production ACR image push automation, and GitHub Actions strategy for build/release/hotfix flows.",
-        "Standardized whitelisting and access control across services (NGINX, Grafana, Keycloak, Kafka) via centralized repo and Terraform integration.",
-        "Optimized cloud costs by tuning CPU/resource requests (Kafka, Redis, Zookeeper), adjusting Key Vault sync intervals, and implementing workload-based cost tagging.",
-        "Worked on Kafka & data pipelines: topic creation, ACL management, and Debezium filtering to exclude delete events and protect downstream systems.",
-        "Improved Terraform practices: modularization, parameterization, NSG refactoring (list → map), and handling state imports for existing resources.",
-        "Delivered operational improvements and documentation, including Terraform import strategies, AKS upgrade procedures, and infrastructure best practices.",
-        "Contributed to security and policy initiatives, including Kyverno policy enforcement in audit mode and initial OPA evaluation.",
+      summary:  "Platform engineering for the eDraw and Second Chance lottery platforms on Azure AKS",
+      groups: [
+        {
+          heading: "GitOps & Platform Access",
+          bullets: [
+            "**Leading the migration from pipeline-driven Helm releases to GitOps with ArgoCD** on AKS, following a five-phase roadmap so that Git is the single source of truth for cluster state.",
+            "**Designed the ArgoCD RBAC model**: one AppProject per environment, with least-privilege roles that mirror the existing AAD-group-based Kubernetes RBAC, keeping access consistent and auditable from cluster to UI.",
+            "**Integrated ArgoCD SSO via OIDC with Keycloak and Azure AD (Entra ID)**, mapping identity-provider groups to ArgoCD roles so no local accounts or shared admin credentials are needed.",
+          ],
+        },
+        {
+          heading: "Supply-Chain Security & Cloud Security",
+          bullets: [
+            "**Built an end-to-end container supply-chain pipeline**: images are scanned with Mend, signed with Cosign using keys held in Azure Key Vault, verified, and only then pushed to the production ACR. Vulnerable images are blocked and sent back for remediation.",
+            "**Enforced image provenance with Kyverno**: an admission policy in Enforce mode rejects any image that is not Cosign-signed, so only verified images can run on the AKS clusters.",
+            "Implemented secure network architecture: NSGs across AKS, databases and Jenkins; private Key Vaults with Private Endpoints; DDoS protection; and TLS exposure through Front Door.",
+            "Introduced Customer Managed Keys (CMK) for AKS disks, PostgreSQL and Storage Accounts, automating key creation, permissions and rotation policies with Terraform and Azure CLI to meet encryption and compliance requirements.",
+            "Managed the secrets lifecycle (rotation, Key Vault integration, sync tuning), including automated certificate rotation and OAuth/Grafana credential rotation.",
+          ],
+        },
+        {
+          heading: "Infrastructure, Reliability & Cost",
+          bullets: [
+            "Designed and deployed Azure infrastructure (AKS, PostgreSQL, Front Door, Key Vault, Storage) with Terraform, including full environment setup for production support and multi-storage-account architectures using Azure Blob/File CSI drivers.",
+            "Tuned the AKS cluster autoscaler and added alerting for scaling limits, **cutting over-provisioned node costs by ~20%**.",
+            "Improved Kubernetes reliability with liveness/readiness probes, fixed Zookeeper health checks, and pod distribution enforced through anti-affinity and the descheduler.",
+            "Led the PostgreSQL 13 to 16 major-version upgrade on Azure Flexible Server: pre-upgrade cleanup, extension and replication-slot handling, PITR testing, and post-upgrade validation.",
+          ],
+        },
+        {
+          heading: "CI/CD, Data & Observability",
+          bullets: [
+            "Designed and maintained multi-repo CI/CD with GitHub Actions and Jenkins across 10+ interdependent Maven/Java services: jgitflow release automation, a build/release/hotfix branching strategy, and dependency-aware build sequencing, including the Spring Boot 4 upgrade.",
+            "Automated production ACR image pipelines and Helm-based deployments.",
+            "Built a custom Kafka Connect SMT that converts Debezium timestamptz fields to UTC epoch milliseconds for the Second Chance BI pipeline.",
+            "Built centralized logging and monitoring (AKS to ELK, Prometheus/Grafana), including certificate-tracking dashboards and a Kubernetes Event Exporter pipeline with filtered routing to Elasticsearch, reducing troubleshooting time.",
+          ],
+        },
       ],
     },
     {
       role:     "DevOps Engineer",
       company:  "GeoSolutions",
       location: "Lucca, Italy",
-      period:   "May. 2021 – Dec. 2021",
+      period:   "May 2021 – Dec. 2021",
       bullets: [
-        "Designed continuous delivery workflows using Jenkins, Docker, and Git.",
-        "Created Elastic Stack dashboards using Kibana and managed monitoring tools like AppDynamics and Splunk.",
+        "Developed and maintained CI/CD pipelines with Jenkins, Docker and Git to automate application delivery and deployment.",
+        "Built Kibana observability dashboards and supported application monitoring with AppDynamics and Splunk to improve incident detection.",
       ],
     },
     {
       role:     "System Administrator",
-      company:  "EthSwitch",
+      company:  "EthSwitch S.C.",
       location: "Addis Ababa, Ethiopia",
       period:   "Mar. 2018 – Oct. 2019",
       bullets: [
-        "Managed Linux systems and collaborated with DB and dev teams to ensure 24/7 uptime.",
-        "Developed Bash scripts to automate and simplify system operations.",
+        "Managed Linux systems with the database and development teams to keep 24/7 uptime for the national payment switch.",
+        "Wrote Bash scripts to automate and simplify system operations.",
       ],
     },
     {
       role:     "Network Administrator",
-      company:  "USI",
+      company:  "United System Integrators (USi)",
       location: "Addis Ababa, Ethiopia",
       period:   "Mar. 2016 – Aug. 2016",
       bullets: [
@@ -113,13 +137,14 @@ const SITE = {
   ],
 
   skills: {
-    "DevOps Tools":          ["GitHub", "GitLab", "Jenkins", "GitHub Actions", "ArgoCD"],
-    "Cloud & IaC":           ["Azure", "AWS", "Terraform", "Ansible"],
-    "Containers":            ["Docker", "Kubernetes", "Helm"],
-    "Monitoring & Logging":  ["ELK Stack", "Prometheus", "Grafana", "Kafka"],
-    "Scripting & Languages": ["Bash", "Python", "Node.js"],
-    "Networking & DB":       ["HTTP/TCP/UDP", "MySQL", "MongoDB"],
-    "Project Management":    ["Jira", "Agile/Scrum"],
+    "GitOps & CI/CD":    ["ArgoCD", "GitHub Actions", "Jenkins", "GitLab", "Helm", "jgitflow"],
+    "Cloud & IaC":       ["Azure (AKS, ACR, PostgreSQL Flexible Server, Front Door, Key Vault, Storage)", "AWS", "Terraform", "Ansible"],
+    "Security & Policy": ["Kyverno", "Cosign/Sigstore", "Mend", "OIDC/SSO", "Keycloak", "Entra ID", "Kubernetes RBAC", "CMK", "NSG", "Private Endpoints"],
+    "Containers":        ["Kubernetes", "Docker", "Helm", "cluster autoscaler", "descheduler"],
+    "Observability":     ["ELK Stack", "Prometheus", "Grafana", "Kubernetes Event Exporter"],
+    "Data & Streaming":  ["Kafka", "Kafka Connect", "Debezium", "PostgreSQL", "MySQL", "MongoDB"],
+    "Languages":         ["Bash", "Python", "Java (Maven)", "Node.js"],
+    "Ways of working":   ["Jira", "Agile/Scrum"],
   },
 
   certifications: [
@@ -151,6 +176,24 @@ const SITE = {
 
   projects: [
     {
+      tag:    "Supply-chain security",
+      title:  "Signed Container Supply Chain on AKS",
+      bullets: [
+        "Built an end-to-end pipeline: images are scanned with Mend, signed with Cosign using keys held in Azure Key Vault, verified, and only then pushed to the production ACR.",
+        "Vulnerable images are blocked and sent back for remediation.",
+        "A Kyverno admission policy in Enforce mode rejects any image that is not Cosign-signed, so only verified images run on the AKS clusters.",
+      ],
+    },
+    {
+      tag:    "GitOps",
+      title:  "Migration from Pipeline-Driven Helm Releases to ArgoCD",
+      bullets: [
+        "Leading a five-phase roadmap to make Git the single source of truth for cluster state on AKS.",
+        "Designed the RBAC model: one AppProject per environment, with least-privilege roles mirroring the existing AAD-group-based Kubernetes RBAC.",
+        "Integrated SSO via OIDC with Keycloak and Azure AD (Entra ID), mapping identity-provider groups to ArgoCD roles so no local accounts or shared admin credentials are needed.",
+      ],
+    },
+    {
       tag:    "Database modernization",
       title:  "PostgreSQL Major Version Upgrade on Azure Flexible Server",
       bullets: [
@@ -159,12 +202,10 @@ const SITE = {
       ],
     },
     {
-      tag:    "Data security",
-      title:  "Customer Managed Key (CMK) Implementation in Azure",
+      tag:    "Data streaming",
+      title:  "Custom Kafka Connect SMT for the Second Chance BI Pipeline",
       bullets: [
-        "Created and managed Customer Managed Keys in Azure Key Vault for encryption-at-rest across multiple storage accounts.",
-        "Automated key creation, permission configuration, and rotation policies using Azure CLI and Terraform.",
-        "Integrated CMKs with storage services to enhance data security and control.",
+        "Built a custom Single Message Transform that converts Debezium timestamptz fields to UTC epoch milliseconds for downstream BI consumers.",
       ],
     },
     {
@@ -173,13 +214,6 @@ const SITE = {
       bullets: [
         "Deployed and configured Kubernetes Event Exporter with custom routing to Elasticsearch, visualized via Kibana dashboards.",
         "Tuned log filtering and throttle settings to surface critical infrastructure events while reducing noise.",
-      ],
-    },
-    {
-      tag:    "Secure platform networking",
-      title:  "Secure Azure AKS Integration with Private Endpoints",
-      bullets: [
-        "Configured secure networking between Azure Key Vault, AKS, and Jenkins agents using Private Endpoints and Network Security Groups.",
       ],
     },
   ],
@@ -204,6 +238,13 @@ const SITE = {
       url:     "/posts/microsoft-certified-azure-developer-associate/azure-services-and-third-party/",
       tags:    ["Azure", "Integration", "Azure Developer Associate"],
       excerpt: "When to use Service Bus, Event Grid, Event Hubs, API Management, and Logic Apps — plus patterns for integrating third-party services from Azure Functions.",
+    },
+    {
+      title:   "Azure Container Apps — Plans and Environment Types",
+      date:    "2024-03-14",
+      url:     "/posts/microsoft-certified-azure-developer-associate/azure-container-apps-plans-and-environment-types/",
+      tags:    ["Azure", "Kubernetes"],
+      excerpt: "A breakdown of Azure Container Apps consumption and dedicated plans, and how environment types affect networking isolation.",
     },
     {
       title:   "Implement Azure Security — Managed Identities, Key Vault, and RBAC",
@@ -232,13 +273,6 @@ const SITE = {
       url:     "/posts/microsoft-certified-azure-developer-associate/azure-app-service/",
       tags:    ["Azure", "App Service", "Azure Developer Associate"],
       excerpt: "App Service plans, deployment slots and swapping, scaling, Easy Auth, VNet integration, Key Vault references, and deployment options.",
-    },
-    {
-      title:   "Azure Container Apps plans and environment types",
-      date:    "2024-03-14",
-      url:     "/posts/microsoft-certified-azure-developer-associate/azure-container-apps-plans-and-environment-types/",
-      tags:    ["Azure", "Kubernetes"],
-      excerpt: "A breakdown of Azure Container Apps consumption and dedicated plans, and how environment types affect networking isolation.",
     },
   ],
 

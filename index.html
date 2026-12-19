@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dawit Mezemir Anelay</title>
-  <meta name="description" content="DevOps Engineer, Cloud Engineer, MSc Computer Science (AI). Portfolio, blog, and reading notes.">
+  <meta name="description" content="Senior DevOps and Cloud & Platform Engineer specializing in Azure AKS, GitOps with ArgoCD, and container supply-chain security. Portfolio, CV, and blog.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,7 +192,10 @@
     .timeline-entry:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
     .timeline-role { font-size: 0.9rem; font-weight: 600; color: #111; margin-bottom: 2px; }
     .timeline-meta { font-size: 0.8rem; color: #6b7280; margin-bottom: 8px; }
+    .timeline-summary { font-size: 0.82rem; color: #6b7280; font-style: italic; margin-bottom: 8px; }
+    .timeline-group { font-size: 0.82rem; font-weight: 600; color: #374151; margin: 10px 0 4px; }
     .timeline-bullets { padding-left: 16px; }
+    .timeline-bullets strong { color: #111; font-weight: 600; }
     .timeline-bullets li {
       list-style: disc;
       font-size: 0.85rem;
@@ -354,6 +357,13 @@ function h(tag, className, text) {
   if (text !== undefined) e.textContent = text;
   return e;
 }
+// Append text to el, rendering **segments** as <strong>
+function rich(el, text) {
+  text.split('**').forEach(function(part, i) {
+    el.appendChild(i % 2 ? h('strong', '', part) : document.createTextNode(part));
+  });
+  return el;
+}
 function a(href, text, cls, external) {
   var e = document.createElement('a');
   e.href = href;
@@ -397,11 +407,15 @@ var main = document.getElementById('main');
     entry.appendChild(h('div', 'timeline-role', job.role));
     var meta = [job.company, job.location, job.period].filter(Boolean).join(' · ');
     entry.appendChild(h('div', 'timeline-meta', meta));
-    if (job.bullets.length) {
+    if (job.summary) entry.appendChild(h('div', 'timeline-summary', job.summary));
+    var groups = job.groups || [{ bullets: job.bullets || [] }];
+    groups.forEach(function(g) {
+      if (g.heading) entry.appendChild(h('div', 'timeline-group', g.heading));
+      if (!g.bullets.length) return;
       var ul = h('ul', 'timeline-bullets');
-      job.bullets.forEach(function(b) { ul.appendChild(h('li', '', b)); });
+      g.bullets.forEach(function(b) { ul.appendChild(rich(h('li', ''), b)); });
       entry.appendChild(ul);
-    }
+    });
     sec.appendChild(entry);
   });
 

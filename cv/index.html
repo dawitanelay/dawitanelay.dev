@@ -113,7 +113,10 @@
     .entry-role { font-size: 0.85rem; font-weight: 700; color: #111; }
     .entry-period { font-size: 0.77rem; color: #6b7280; white-space: nowrap; flex-shrink: 0; }
     .entry-company { font-size: 0.78rem; color: #555; margin-bottom: 5px; }
+    .entry-summary { font-size: 0.76rem; color: #555; font-style: italic; margin-bottom: 4px; }
+    .entry-group { font-size: 0.78rem; font-weight: 700; color: #1f3a5f; margin-top: 6px; }
     .entry-bullets { padding-left: 14px; margin-top: 5px; }
+    .entry-bullets strong { color: #111; }
     .entry-bullets li { list-style: disc; font-size: 0.78rem; color: #374151; margin-bottom: 3px; line-height: 1.5; }
 
     /* ── Research ── */
@@ -186,6 +189,13 @@ function h(tag, cls, text) {
   if (text !== undefined) e.textContent = text;
   return e;
 }
+// Append text to el, rendering **segments** as <strong>
+function rich(el, text) {
+  text.split('**').forEach(function(part, i) {
+    el.appendChild(i % 2 ? h('strong', '', part) : document.createTextNode(part));
+  });
+  return el;
+}
 function lnk(href, text, external) {
   var a = document.createElement('a');
   a.href = href;
@@ -246,9 +256,9 @@ addRow(body, 'Skills', function(el) {
   el.appendChild(ul);
 });
 
-// — Work Experience — (first role capped at 9 bullets to keep CV to 2 pages)
+// — Work Experience —
 addRow(body, 'Work Experience', function(el) {
-  SITE.experience.forEach(function(job, idx) {
+  SITE.experience.forEach(function(job) {
     var entry = h('div', 'entry');
     var top = h('div', 'entry-top');
     top.appendChild(h('div', 'entry-role', job.role));
@@ -256,26 +266,15 @@ addRow(body, 'Work Experience', function(el) {
     entry.appendChild(top);
     var company = [job.company, job.location].filter(Boolean).join(', ');
     if (company) entry.appendChild(h('div', 'entry-company', company));
-    if (job.bullets && job.bullets.length) {
-      var bullets = idx === 0 ? job.bullets.slice(0, 9) : job.bullets;
+    if (job.summary) entry.appendChild(h('div', 'entry-summary', job.summary));
+    var groups = job.groups || [{ bullets: job.bullets || [] }];
+    groups.forEach(function(g) {
+      if (g.heading) entry.appendChild(h('div', 'entry-group', g.heading));
+      if (!g.bullets.length) return;
       var ul = h('ul', 'entry-bullets');
-      bullets.forEach(function(b) { ul.appendChild(h('li', '', b)); });
+      g.bullets.forEach(function(b) { ul.appendChild(rich(h('li', ''), b)); });
       entry.appendChild(ul);
-    }
-    el.appendChild(entry);
-  });
-});
-
-// — Projects —
-addRow(body, 'Projects', function(el) {
-  SITE.projects.forEach(function(proj) {
-    var entry = h('div', 'entry');
-    entry.appendChild(h('div', 'entry-role', proj.title));
-    if (proj.bullets && proj.bullets.length) {
-      var ul = h('ul', 'entry-bullets');
-      proj.bullets.forEach(function(b) { ul.appendChild(h('li', '', b)); });
-      entry.appendChild(ul);
-    }
+    });
     el.appendChild(entry);
   });
 });

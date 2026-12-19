@@ -87,6 +87,7 @@ const SITE = {
         "Containerized applications with Docker, maintaining Dockerfiles and images for build and deployment.",
         "Supported deployments of the GeoServer and GeoNode stack for customer environments.",
         "Provisioned and configured Linux environments and troubleshot failed deployments.",
+        "Managed backups of VirtualBox virtual machines to Dropbox.",
         "Built Kibana observability dashboards and supported application monitoring with AppDynamics and Splunk to improve incident detection.",
       ],
     },

@@ -241,7 +241,7 @@ var body = h('div', 'cv-body');
 
 // — Summary —
 addRow(body, 'Summary', function(el) {
-  el.appendChild(h('p', 'summary-para', SITE.about[0]));
+  el.appendChild(rich(h('p', 'summary-para'), SITE.about[0]));
 });
 
 // — Skills —
@@ -305,6 +305,13 @@ addRow(body, 'Education', function(el) {
     entry.appendChild(h('div', 'edu-institution', edu.institution));
     el.appendChild(entry);
   });
+});
+
+// — Current Focus —
+addRow(body, 'Current Focus', function(el) {
+  var ul = h('ul', 'entry-bullets');
+  SITE.focus.forEach(function(f) { ul.appendChild(rich(h('li', ''), f)); });
+  el.appendChild(ul);
 });
 
 // — Certifications —

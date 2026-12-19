@@ -21,7 +21,7 @@ function buildNav(base) {
   home.textContent = SITE.profile.name;
   navEl.appendChild(home);
 
-  ['About', 'Resume', 'Research', 'Books', 'Contact'].forEach(function(name) {
+  ['About', 'Resume', 'Research', 'Focus', 'Books', 'Contact'].forEach(function(name) {
     var link = document.createElement('a');
     link.href = base + '#' + name.toLowerCase();
     link.textContent = name;

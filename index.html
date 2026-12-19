@@ -345,7 +345,7 @@ var main = document.getElementById('main');
 (function() {
   var sec = section('about', 'About');
   var wrap = h('div', 'about-text');
-  SITE.about.forEach(function(p) { wrap.appendChild(h('p', '', p)); });
+  SITE.about.forEach(function(p) { wrap.appendChild(rich(h('p', ''), p)); });
   sec.appendChild(wrap);
   main.appendChild(sec);
 })();
@@ -432,6 +432,15 @@ var main = document.getElementById('main');
   card.appendChild(links);
 
   sec.appendChild(card);
+  main.appendChild(sec);
+})();
+
+// — Current Focus —
+(function() {
+  var sec = section('focus', 'Current Focus');
+  var ul = h('ul', 'timeline-bullets');
+  SITE.focus.forEach(function(f) { ul.appendChild(rich(h('li', ''), f)); });
+  sec.appendChild(ul);
   main.appendChild(sec);
 })();
 

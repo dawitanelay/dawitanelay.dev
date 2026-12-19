@@ -82,7 +82,11 @@ const SITE = {
       location: "Lucca, Italy",
       period:   "May 2021 – Dec. 2021",
       bullets: [
-        "Developed and maintained CI/CD pipelines with Jenkins, Docker and Git to automate application delivery and deployment.",
+        "Developed and maintained CI/CD pipelines with Jenkins, Docker and Git, writing Jenkinsfile pipelines with build, test and deploy stages to automate application delivery.",
+        "Managed continuous delivery for customer projects, working with the development team to improve the delivery process and the robustness of deployments.",
+        "Containerized applications with Docker, maintaining Dockerfiles and images for build and deployment.",
+        "Supported deployments of the GeoServer and GeoNode stack for customer environments.",
+        "Provisioned and configured Linux environments and troubleshot failed deployments.",
         "Built Kibana observability dashboards and supported application monitoring with AppDynamics and Splunk to improve incident detection.",
       ],
     },
@@ -92,8 +96,12 @@ const SITE = {
       location: "Addis Ababa, Ethiopia",
       period:   "Mar. 2018 – Oct. 2019",
       bullets: [
-        "Managed Linux systems with the database and development teams to keep 24/7 uptime for the national payment switch.",
-        "Wrote Bash scripts to automate and simplify system operations.",
+        "Installed, configured and maintained Linux systems, working with the database and development teams to keep 24/7 uptime for the national payment switch.",
+        "Monitored servers and services, handling incidents and on-call support for the 24/7 platform.",
+        "Performed patching, user and access management, and backups for production servers.",
+        "Supported Oracle and PostgreSQL database servers together with the DBA team.",
+        "Administered Oracle WebLogic application servers.",
+        "Wrote Bash scripts to automate routine tasks and reduce manual work on production systems.",
       ],
     },
     {
@@ -103,6 +111,10 @@ const SITE = {
       period:   "Mar. 2016 – Aug. 2016",
       bullets: [
         "Installed and configured LAN/WAN and internet systems for organizational infrastructure.",
+        "Configured Cisco routers and switches, and firewalls for client networks.",
+        "Set up VLANs, IP addressing and Wi-Fi access points for client sites.",
+        "Carried out structured cabling and network installations at customer offices.",
+        "Troubleshot connectivity issues and provided end-user network support.",
       ],
     },
   ],

@@ -208,21 +208,8 @@
     .skills-grid { display: grid; grid-template-columns: 150px 1fr; gap: 6px 16px; font-size: 0.85rem; line-height: 1.55; }
     .skill-row-label { font-weight: 600; color: #111; }
     .skill-items { color: #444; }
-    .edu-courses { margin-top: 6px; padding-left: 16px; display: none; }
-    .edu-courses li { list-style: disc; font-size: 0.84rem; color: #6b7280; margin-bottom: 3px; }
-    .courses-toggle {
-      margin-top: 6px;
-      font-size: 0.78rem;
-      color: #6b7280;
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .courses-toggle:hover { color: #2563eb; }
+    .edu-courses { margin-top: 6px; font-size: 0.85rem; line-height: 1.55; color: #444; }
+    .edu-courses strong { color: #111; font-weight: 600; }
 
     /* ── Certifications ── */
     .cert-list { padding-left: 16px; }
@@ -420,20 +407,10 @@ var main = document.getElementById('main');
     entry.appendChild(h('div', 'timeline-role', edu.degree));
     entry.appendChild(h('div', 'timeline-meta', edu.institution + ' · ' + edu.period));
     if (edu.courses && edu.courses.length) {
-      var ul = h('ul', 'edu-courses');
-      edu.courses.forEach(function(c) { ul.appendChild(h('li', '', c)); });
-
-      var btn = document.createElement('button');
-      btn.className = 'courses-toggle';
-      btn.innerHTML = 'Coursework (' + edu.courses.length + ') <span>▾</span>';
-      btn.addEventListener('click', function() {
-        var open = ul.style.display === 'block';
-        ul.style.display = open ? 'none' : 'block';
-        btn.innerHTML = 'Coursework (' + edu.courses.length + ') <span>' + (open ? '▾' : '▴') + '</span>';
-      });
-
-      entry.appendChild(btn);
-      entry.appendChild(ul);
+      var courses = h('div', 'edu-courses');
+      courses.appendChild(h('strong', '', 'Coursework: '));
+      courses.appendChild(document.createTextNode(edu.courses.join(', ')));
+      entry.appendChild(courses);
     }
     sec.appendChild(entry);
   });

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dawit Mezemir Anelay</title>
-  <meta name="description" content="Senior DevOps and Cloud & Platform Engineer specializing in Azure AKS, GitOps with ArgoCD, and container supply-chain security. Portfolio, CV, and blog.">
+  <meta name="description" content="Senior DevOps and Cloud & Platform Engineer specializing in Azure AKS, GitOps with ArgoCD, and container supply-chain security. Portfolio and CV.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,42 +238,6 @@
     .research-links { display: flex; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
     .research-links a { font-size: 0.84rem; }
 
-    /* ── Projects ── */
-    .project-entry { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #f3f4f6; }
-    .project-entry:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .entry-tag {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #9ca3af;
-      margin-bottom: 4px;
-    }
-    .entry-title { font-size: 0.9rem; font-weight: 600; color: #111; margin-bottom: 6px; }
-    .entry-bullets { padding-left: 16px; }
-    .entry-bullets li { list-style: disc; font-size: 0.85rem; color: #4b5563; line-height: 1.65; margin-bottom: 4px; }
-
-    /* ── Blog ── */
-    .blog-entry { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #f3f4f6; }
-    .blog-entry:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .blog-date { font-size: 0.75rem; color: #9ca3af; margin-bottom: 4px; }
-    .blog-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
-    .blog-excerpt { font-size: 0.85rem; color: #4b5563; line-height: 1.65; margin-bottom: 8px; }
-    .blog-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-    .blog-tag {
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      background: #eff6ff;
-      color: #2563eb;
-      border-radius: 999px;
-      border: 1px solid #bfdbfe;
-    }
-    .empty-note { font-size: 0.85rem; color: #9ca3af; }
-    .series-card { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #f3f4f6; }
-    .series-card:last-child { border-bottom: none; }
-    .series-card-name { font-size: 0.9rem; font-weight: 600; color: #111; }
-    .series-card-count { font-size: 0.78rem; color: #9ca3af; flex-shrink: 0; }
-    .blog-footer { margin-top: 20px; font-size: 0.85rem; }
-
     /* ── Books ── */
     .books-table { width: 100%; border-collapse: collapse; }
     .books-table th {
@@ -468,74 +432,6 @@ var main = document.getElementById('main');
   card.appendChild(links);
 
   sec.appendChild(card);
-  main.appendChild(sec);
-})();
-
-// — Projects —
-(function() {
-  var sec = section('projects', 'Projects');
-  SITE.projects.forEach(function(p) {
-    var entry = h('div', 'project-entry');
-    entry.appendChild(h('div', 'entry-tag', p.tag));
-    entry.appendChild(h('div', 'entry-title', p.title));
-    if (p.bullets && p.bullets.length) {
-      var ul = h('ul', 'entry-bullets');
-      p.bullets.forEach(function(b) { ul.appendChild(h('li', '', b)); });
-      entry.appendChild(ul);
-    }
-    sec.appendChild(entry);
-  });
-  main.appendChild(sec);
-})();
-
-// — Blog —
-(function() {
-  var sec = section('blog', 'Blog');
-  if (!SITE.blog.length) {
-    sec.appendChild(h('p', 'empty-note', 'No posts yet.'));
-    main.appendChild(sec);
-    return;
-  }
-
-  // Auto-detect series: any tag on 3+ posts
-  var tagCount = {};
-  SITE.blog.forEach(function(post) {
-    (post.tags || []).forEach(function(t) { tagCount[t] = (tagCount[t] || 0) + 1; });
-  });
-  var seriesTags = Object.keys(tagCount).filter(function(t) { return tagCount[t] >= 3; });
-
-  // Series rows
-  seriesTags.forEach(function(name) {
-    var card = h('div', 'series-card');
-    var nameEl = h('div', '');
-    var link = a('/blog/', name, 'series-card-name');
-    nameEl.appendChild(link);
-    card.appendChild(nameEl);
-    card.appendChild(h('span', 'series-card-count', tagCount[name] + ' posts'));
-    sec.appendChild(card);
-  });
-
-  // Standalone posts (title + date only)
-  var standalone = SITE.blog.filter(function(post) {
-    return !(post.tags || []).some(function(t) { return seriesTags.indexOf(t) !== -1; });
-  });
-  if (standalone.length) {
-    if (seriesTags.length) sec.appendChild(h('h3', 'subsection-heading', 'Recent'));
-    standalone.forEach(function(post) {
-      var entry = h('div', 'blog-entry');
-      entry.appendChild(h('div', 'blog-date', post.date));
-      var titleEl = h('div', 'blog-title');
-      titleEl.appendChild(a(post.url, post.title));
-      entry.appendChild(titleEl);
-      if (post.excerpt) entry.appendChild(h('div', 'blog-excerpt', post.excerpt));
-      sec.appendChild(entry);
-    });
-  }
-
-  var footer = h('div', 'blog-footer');
-  footer.appendChild(a('/blog/', 'Browse all posts →'));
-  sec.appendChild(footer);
-
   main.appendChild(sec);
 })();
 

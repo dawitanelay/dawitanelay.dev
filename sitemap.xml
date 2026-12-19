@@ -2,11 +2,4 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dawitanelay.dev/</loc></url>
   <url><loc>https://dawitanelay.dev/cv/</loc></url>
-  <url><loc>https://dawitanelay.dev/blog/</loc></url>
-  <url><loc>https://dawitanelay.dev/posts/microsoft-certified-azure-developer-associate/azure-app-service/</loc></url>
-  <url><loc>https://dawitanelay.dev/posts/microsoft-certified-azure-developer-associate/azure-container-apps-plans-and-environment-types/</loc></url>
-  <url><loc>https://dawitanelay.dev/posts/microsoft-certified-azure-developer-associate/azure-functions/</loc></url>
-  <url><loc>https://dawitanelay.dev/posts/microsoft-certified-azure-developer-associate/azure-services-and-third-party/</loc></url>
-  <url><loc>https://dawitanelay.dev/posts/microsoft-certified-azure-developer-associate/develop-for-azure-storage/</loc></url>
-  <url><loc>https://dawitanelay.dev/posts/microsoft-certified-azure-developer-associate/implement-azure-security/</loc></url>
 </urlset>

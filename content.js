@@ -2,7 +2,6 @@
 //  SITE CONTENT — edit this file to update your website
 // ============================================================
 //
-//  BLOG  → add an object to SITE.blog  (see examples below)
 //  BOOKS → add an object to SITE.books (see examples below)
 //
 // ============================================================
@@ -26,7 +25,7 @@ const SITE = {
 
   about: [
     "Senior DevOps and Cloud Engineer with 5+ years of experience, specializing in Azure Kubernetes (AKS) platform engineering for regulated, production lottery platforms. Leading the move to GitOps with ArgoCD, including RBAC design and OIDC SSO (Keycloak, Entra ID). Built an end-to-end container supply-chain security chain (Mend scanning, Cosign signing, Kyverno admission enforcement). Strong in Terraform, multi-repo CI/CD with GitHub Actions and Jenkins, cloud security (NSG, CMK, Private Endpoints, Key Vault), ELK/Prometheus observability, and cost optimization.",
-    "MSc in Computer Science (Artificial Intelligence) from the University of Pisa, with coursework in Machine Learning, Data Mining, Parallel and Distributed Systems, Intelligent Systems for Pattern Recognition, and Advanced Software Engineering. Thesis focused on short-term forecasting and anomaly detection for virtualized network functions, developed in collaboration with Vodafone.",
+    "MSc in Computer Science (Artificial Intelligence) from the University of Pisa. Thesis on short-term forecasting and anomaly detection for virtualized network functions, developed in collaboration with Vodafone.",
   ],
 
   // A job can use flat `bullets`, or `groups` of { heading, bullets }.
@@ -173,108 +172,6 @@ const SITE = {
       { label: "RETIS project page",  url: "https://retis.santannapisa.it/~tommaso/eng/thesisprojects.html" },
     ],
   },
-
-  projects: [
-    {
-      tag:    "Supply-chain security",
-      title:  "Signed Container Supply Chain on AKS",
-      bullets: [
-        "Built an end-to-end pipeline: images are scanned with Mend, signed with Cosign using keys held in Azure Key Vault, verified, and only then pushed to the production ACR.",
-        "Vulnerable images are blocked and sent back for remediation.",
-        "A Kyverno admission policy in Enforce mode rejects any image that is not Cosign-signed, so only verified images run on the AKS clusters.",
-      ],
-    },
-    {
-      tag:    "GitOps",
-      title:  "Migration from Pipeline-Driven Helm Releases to ArgoCD",
-      bullets: [
-        "Leading a five-phase roadmap to make Git the single source of truth for cluster state on AKS.",
-        "Designed the RBAC model: one AppProject per environment, with least-privilege roles mirroring the existing AAD-group-based Kubernetes RBAC.",
-        "Integrated SSO via OIDC with Keycloak and Azure AD (Entra ID), mapping identity-provider groups to ArgoCD roles so no local accounts or shared admin credentials are needed.",
-      ],
-    },
-    {
-      tag:    "Database modernization",
-      title:  "PostgreSQL Major Version Upgrade on Azure Flexible Server",
-      bullets: [
-        "Led the upgrade from PostgreSQL 13 to 16 on Azure Flexible Server, including pre-upgrade cleanup, extension removal, and replication slot management.",
-        "Coordinated PITR testing and validated post-upgrade health checks such as VACUUM and statistics reset.",
-      ],
-    },
-    {
-      tag:    "Data streaming",
-      title:  "Custom Kafka Connect SMT for the Second Chance BI Pipeline",
-      bullets: [
-        "Built a custom Single Message Transform that converts Debezium timestamptz fields to UTC epoch milliseconds for downstream BI consumers.",
-      ],
-    },
-    {
-      tag:    "Observability pipeline",
-      title:  "Kubernetes Event Monitoring Pipeline",
-      bullets: [
-        "Deployed and configured Kubernetes Event Exporter with custom routing to Elasticsearch, visualized via Kibana dashboards.",
-        "Tuned log filtering and throttle settings to surface critical infrastructure events while reducing noise.",
-      ],
-    },
-  ],
-
-  // ── BLOG ──────────────────────────────────────────────────────────────
-  // To add a post: copy the block below, paste it at the top of the array,
-  // and fill in title, date (YYYY-MM-DD), url, tags, and excerpt.
-  //
-  // {
-  //   title:   "Your post title",
-  //   date:    "2025-06-01",
-  //   url:     "/posts/your-post-slug/",
-  //   tags:    ["Tag1", "Tag2"],
-  //   excerpt: "One or two sentence summary of the post.",
-  // },
-  // ──────────────────────────────────────────────────────────────────────
-
-  blog: [
-    {
-      title:   "Azure Services and Third-Party Integration — Service Bus, Event Grid, API Management",
-      date:    "2024-03-28",
-      url:     "/posts/microsoft-certified-azure-developer-associate/azure-services-and-third-party/",
-      tags:    ["Azure", "Integration", "Azure Developer Associate"],
-      excerpt: "When to use Service Bus, Event Grid, Event Hubs, API Management, and Logic Apps — plus patterns for integrating third-party services from Azure Functions.",
-    },
-    {
-      title:   "Azure Container Apps — Plans and Environment Types",
-      date:    "2024-03-14",
-      url:     "/posts/microsoft-certified-azure-developer-associate/azure-container-apps-plans-and-environment-types/",
-      tags:    ["Azure", "Kubernetes"],
-      excerpt: "A breakdown of Azure Container Apps consumption and dedicated plans, and how environment types affect networking isolation.",
-    },
-    {
-      title:   "Implement Azure Security — Managed Identities, Key Vault, and RBAC",
-      date:    "2024-03-01",
-      url:     "/posts/microsoft-certified-azure-developer-associate/implement-azure-security/",
-      tags:    ["Azure", "Security", "Azure Developer Associate"],
-      excerpt: "Study notes on Azure security: managed identities, Key Vault secrets and references, RBAC roles, and Microsoft Entra ID OAuth flows.",
-    },
-    {
-      title:   "Develop for Azure Storage — Blobs, Queues, Tables, and Files",
-      date:    "2024-02-15",
-      url:     "/posts/microsoft-certified-azure-developer-associate/develop-for-azure-storage/",
-      tags:    ["Azure", "Storage", "Azure Developer Associate"],
-      excerpt: "Azure Storage service types, blob access tiers and lifecycle management, SAS token variants, Queue Storage, Table Storage, and Azure Files.",
-    },
-    {
-      title:   "Azure Functions — Triggers, Bindings, and Hosting Plans",
-      date:    "2024-02-01",
-      url:     "/posts/microsoft-certified-azure-developer-associate/azure-functions/",
-      tags:    ["Azure", "Serverless", "Azure Developer Associate"],
-      excerpt: "How Azure Functions triggers and bindings work, differences between Consumption, Premium, and Dedicated hosting plans, and Durable Functions patterns.",
-    },
-    {
-      title:   "Azure App Service — Key Concepts for the Developer Associate",
-      date:    "2024-01-18",
-      url:     "/posts/microsoft-certified-azure-developer-associate/azure-app-service/",
-      tags:    ["Azure", "App Service", "Azure Developer Associate"],
-      excerpt: "App Service plans, deployment slots and swapping, scaling, Easy Auth, VNet integration, Key Vault references, and deployment options.",
-    },
-  ],
 
   // ── BOOKS ─────────────────────────────────────────────────────────────
   // To add a book: copy the block below, paste it at the top of the array,

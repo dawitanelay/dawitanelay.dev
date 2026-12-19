@@ -1,4 +1,4 @@
-// Shared nav + sidebar builder — loaded by index.html and all blog post pages.
+// Shared nav + sidebar builder — loaded by index.html.
 // Requires content.js (SITE object) to be loaded first.
 
 var ICONS = {
@@ -21,9 +21,9 @@ function buildNav(base) {
   home.textContent = SITE.profile.name;
   navEl.appendChild(home);
 
-  ['About', 'Resume', 'Research', 'Projects', 'Blog', 'Books', 'Contact'].forEach(function(name) {
+  ['About', 'Resume', 'Research', 'Books', 'Contact'].forEach(function(name) {
     var link = document.createElement('a');
-    link.href = name === 'Blog' ? '/blog/' : (base + '#' + name.toLowerCase());
+    link.href = base + '#' + name.toLowerCase();
     link.textContent = name;
     navEl.appendChild(link);
   });

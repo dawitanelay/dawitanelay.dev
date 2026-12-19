@@ -48,7 +48,8 @@ function buildSidebar() {
   var info = el('div', 'sidebar-info');
   info.appendChild(el('div', 'sidebar-name', SITE.profile.name));
   var titleEl = el('div', 'sidebar-title');
-  titleEl.innerHTML = SITE.profile.title + '<br>' + SITE.profile.subtitle;
+  // One line per title ("A · B") so long titles don't wrap mid-phrase
+  titleEl.innerHTML = SITE.profile.title.split(' · ').concat(SITE.profile.subtitle).join('<br>');
   info.appendChild(titleEl);
 
   var contacts = el('ul', 'sidebar-contacts');
